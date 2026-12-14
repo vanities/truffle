@@ -1,5 +1,30 @@
 import SwiftUI
 
+/// The sides of a seasonal sky that lie under a bar the system keeps down one side of the display: an
+/// iPhone Duo's status items, toolbar and tab bar. Left and right as the canvas draws, whatever the language.
+struct SkyCover: Equatable {
+    var left: CGFloat = 0
+    var right: CGFloat = 0
+
+    static let none = SkyCover()
+
+    /// From a view's side safe-area insets, which follow the language's direction.
+    init(_ insets: EdgeInsets, direction: LayoutDirection) {
+        left = direction == .rightToLeft ? insets.trailing : insets.leading
+        right = direction == .rightToLeft ? insets.leading : insets.trailing
+    }
+
+    init(left: CGFloat = 0, right: CGFloat = 0) {
+        self.left = left
+        self.right = right
+    }
+
+    /// The part of a canvas this size that the bar leaves open.
+    func open(in size: CGSize) -> CGSize {
+        CGSize(width: max(0, size.width - left - right), height: size.height)
+    }
+}
+
 /// One frame of the seasonal backdrop. Every particle's path is a function of time and its index, so
 /// nothing is stored or simulated between frames, and a still frame (Reduce Motion) is just a time.
 struct SeasonScene {
@@ -11,18 +36,37 @@ struct SeasonScene {
     let time: TimeInterval
     /// Reduce Motion: a still frame, without the occasional events.
     let still: Bool
+    /// What a bar down the side of the display covers. The far light, the weather, the string of bulbs and
+    /// whatever flies across carry on under it. Whatever is placed against the words (the moon and its stars,
+    /// a rainbow, fireworks, butterflies) keeps to the open sky beside it: drawn to the canvas's edge, the
+    /// moon sat under a closed iPhone Duo's camera.
+    var cover = SkyCover.none
 
     var isWide: Bool { size.width > 600 }
 
+    /// This sky without the part under the side bar, for what is placed against the words.
+    var openSky: SeasonScene {
+        SeasonScene(theme: theme, density: density, skyTop: skyTop, size: cover.open(in: size), time: time, still: still)
+    }
+
+    /// The moon's center in this canvas, in the open sky.
+    var moon: CGPoint {
+        let center = Self.moonCenter(in: cover.open(in: size), skyTop: skyTop)
+        return CGPoint(x: center.x + cover.left, y: center.y)
+    }
+
     func draw(in context: inout GraphicsContext) {
+        let open = openSky
+        var beside = context
+        beside.translateBy(x: cover.left, y: 0)
         // The far sky first, then the weather in front of it.
         if theme.decor.contains(.sunbeams) { sunbeams(in: &context) }
         if theme.decor.contains(.aurora) { aurora(in: &context) }
-        if theme.decor.contains(.moon) { nightStars(in: &context) }
-        if theme.decor.contains(.shootingStars) { shootingStar(in: &context) }
+        if theme.decor.contains(.moon) { open.nightStars(in: &beside) }
+        if theme.decor.contains(.shootingStars) { open.shootingStar(in: &beside) }
         if theme.decor.contains(.bats) { bat(in: &context) }
-        if theme.decor.contains(.rainbow) { rainbow(in: &context) }
-        if theme.decor.contains(.fireworks) { fireworks(in: &context) }
+        if theme.decor.contains(.rainbow) { open.rainbow(in: &beside) }
+        if theme.decor.contains(.fireworks) { open.fireworks(in: &beside) }
         if theme.decor.contains(.sleigh) { flyby(in: &context) }
         let gust = theme.decor.contains(.wind) ? Gust(at: time, still: still) : nil
         switch theme.particles {
@@ -50,7 +94,7 @@ struct SeasonScene {
             starConfetti(in: &context, count: count(18))
         }
         if gust != nil { windWisps(in: &context) }
-        if theme.decor.contains(.butterflies) { butterflies(in: &context) }
+        if theme.decor.contains(.butterflies) { open.butterflies(in: &beside) }
     }
 
     // MARK: - Helpers

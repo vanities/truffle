@@ -73,6 +73,7 @@
 		8AC521454C4CDD45C1F2382B /* IntentPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DBD0B30341DA5E2D32ADEDA /* IntentPlayback.swift */; };
 		8CB3F4593A7C3E2347E7161F /* ConnectionPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DB79EE6236E51A46E0E72D5 /* ConnectionPicker.swift */; };
 		8CFAA2E3F06EBAC194943DAB /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772138EA2001480F74125F2C /* PlayerView.swift */; };
+		8EACBEE16263532F34A0D202 /* SkyCoverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA7B4227F2CDBCA27AFC079 /* SkyCoverTests.swift */; };
 		928AB4B383C3C94A756C9526 /* MusicLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A242ECFAE690EFAB7BA37376 /* MusicLibrary.swift */; };
 		9491A5178D2A99AA4924D11B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0BD0EB7856085E0C41D8D496 /* Assets.xcassets */; };
 		94EC2F2F95475371841392AA /* TruffleShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5556D60C961C6758C8F1B78 /* TruffleShortcuts.swift */; };
@@ -219,6 +220,7 @@
 		1D7FF252C15938B6D1140D61 /* CarLettersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarLettersTests.swift; sourceTree = "<group>"; };
 		1DB79EE6236E51A46E0E72D5 /* ConnectionPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionPicker.swift; sourceTree = "<group>"; };
 		1DD09D62F8071E0E7E42DC30 /* PlaylistBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistBuilderTests.swift; sourceTree = "<group>"; };
+		1EA7B4227F2CDBCA27AFC079 /* SkyCoverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyCoverTests.swift; sourceTree = "<group>"; };
 		1ED8E2B2E1EC50EAF98C243B /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		1FC681831325BFA36ECD7C96 /* PlexIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlexIdentity.swift; sourceTree = "<group>"; };
 		2347B35EC9F89BD3BBBF90BF /* SongCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongCacheTests.swift; sourceTree = "<group>"; };
@@ -718,6 +720,7 @@
 				D2204D083129C9B501443D97 /* ShuffleWalkTests.swift */,
 				92DFF31124B581501B7A077F /* SilenceTests.swift */,
 				FF445A233631BE98C7F3043D /* SiriTests.swift */,
+				1EA7B4227F2CDBCA27AFC079 /* SkyCoverTests.swift */,
 				2347B35EC9F89BD3BBBF90BF /* SongCacheTests.swift */,
 				89E692082592629C05878D43 /* WidgetTests.swift */,
 				9D401740010DD800E6D2F64F /* WindTests.swift */,
@@ -923,6 +926,7 @@
 				4F60AD47C5B997EE1242AD01 /* ShuffleWalkTests.swift in Sources */,
 				55A6E28904C2A5E26C3DAA4D /* SilenceTests.swift in Sources */,
 				F3BA2A382EB699E207170610 /* SiriTests.swift in Sources */,
+				8EACBEE16263532F34A0D202 /* SkyCoverTests.swift in Sources */,
 				A663E6FBC7E7FFAAEACC9B01 /* SongCacheTests.swift in Sources */,
 				F6C1631210B431BAB78F207D /* WidgetTests.swift in Sources */,
 				9C920FCFCDF62FAAD77166C9 /* WindTests.swift in Sources */,
@@ -1254,7 +1258,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.5.0;
+				MARKETING_VERSION = 1.5.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1355,7 +1359,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.5.0;
+				MARKETING_VERSION = 1.5.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

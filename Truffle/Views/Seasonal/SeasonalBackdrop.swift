@@ -12,6 +12,8 @@ struct SeasonalBackdrop: View {
     var density: Double = 1
     /// Where the open sky starts in this view, just under the status bar.
     var skyTop: CGFloat = 64
+    /// The sides of this view that lie under a bar the system keeps down the side of the display.
+    var cover = SkyCover.none
     @Environment(AppSettings.self) private var settings
 
     var body: some View {
@@ -19,13 +21,14 @@ struct SeasonalBackdrop: View {
             if settings.seasonalEffects, theme.decor.contains(.moon) {
                 // Still, so it's drawn once instead of every frame.
                 Canvas { canvas, size in
-                    SeasonScene.drawMoon(in: &canvas, size: size, skyTop: skyTop)
+                    canvas.translateBy(x: cover.left, y: 0)
+                    SeasonScene.drawMoon(in: &canvas, size: cover.open(in: size), skyTop: skyTop)
                 }
             }
             SeasonalTimeline(name: "\(theme.id) sky") { time, still in
                 Canvas(rendersAsynchronously: true) { canvas, size in
                     guard settings.seasonalEffects else { return }
-                    SeasonScene(theme: theme, density: density, skyTop: skyTop, size: size, time: time, still: still)
+                    SeasonScene(theme: theme, density: density, skyTop: skyTop, size: size, time: time, still: still, cover: cover)
                         .draw(in: &canvas)
                 }
             }
@@ -38,6 +41,20 @@ struct SeasonalBackdrop: View {
 extension EnvironmentValues {
     /// False while the screen's seasonal touches are out of sight: scrolled away, or under the player.
     @Entry var seasonalInView = true
+}
+
+extension View {
+    /// Keeps `insets` at this view's side safe-area insets: what a bar down the side of the display takes,
+    /// as on an iPhone Duo. Top and bottom are left at zero, because those change as bars and the keyboard
+    /// come and go and nothing here follows them.
+    func readingSideInsets(into insets: Binding<EdgeInsets>) -> some View {
+        onGeometryChange(for: EdgeInsets.self) { geometry in
+            EdgeInsets(top: 0, leading: geometry.safeAreaInsets.leading, bottom: 0, trailing: geometry.safeAreaInsets.trailing)
+        } action: { sides in
+            insets.wrappedValue = sides
+            Logger.ui.debug("[season] side insets leading \(sides.leading) trailing \(sides.trailing)")
+        }
+    }
 }
 
 /// The clock every seasonal animation runs on: 30 fps while someone can see it, stopped when nobody can

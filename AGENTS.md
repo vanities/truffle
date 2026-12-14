@@ -345,7 +345,9 @@ Two faults `scripts/road_test.py` found on 2026-11-26, both with a 7 minute dead
   an album or playlist is `headerCoverSize()`, measured by `measuresHeaderCover()` on the page (a fixed frame:
   `containerRelativeFrame` in a List row made the audit call the text under it clipped). Rows and the mini player keep their small covers.
 - iPhone Duo: the player is an `ArrangementView` split under `IPHONE_DUO_LAYOUTS` (27.1+ SDK), Home
-  goes two-column at regular width. See docs/iphone-duo.md.
+  goes two-column at regular width, and Home's seasonal sky runs behind the vertical bar while the moon
+  and whatever else is placed against the words keep to the open sky beside it (`SkyCover`). See
+  docs/iphone-duo.md.
 
 ## Accessibility
 
@@ -403,7 +405,8 @@ prints each screen's accessibility tree.
   differences and third-party material; `REVIEW_NOTES` answers those in Apple's numbering. For an update,
   `REVIEW_NOTES` leads with what changed and where to see it in the sample library, and keeps those
   answers after it (1.3.0, submitted 2026-11-16, with no recording attached, approved and released by
-  2026-11-21; 1.4.0, build 18, submitted 2026-11-21 and live by 2026-11-23; main is 1.5.0).
+  2026-11-21; 1.4.0, build 18, submitted 2026-11-21 and live by 2026-11-23; 1.5.0, build 21, on the App
+  Store by 2026-12-14; main is 1.5.1).
 - Store screenshots come from the demo server. Launch a debug build with
   `-TruffleScene home|mixes|player|albums|icons` on a 6.9" iPhone (1320x2868) and a 13" iPad
   (2064x2752) simulator, save captures to `marketing/raw/{iphone,ipad}/`, then
