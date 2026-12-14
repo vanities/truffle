@@ -8,6 +8,7 @@ struct HomeView: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var startingMix: String?
     /// The mix just tapped, shown as it starts playing: what's in it, and Regenerate if it's one Truffle made.
     @State private var shownMix: Mix?
@@ -22,6 +23,8 @@ struct HomeView: View {
     /// Where the backdrop starts fading into the page, as a share of its height.
     private static let backdropFade = 0.68
     @State private var headerHeight: CGFloat = 0
+    /// What a bar down the side of the display takes from the page (an iPhone Duo keeps one there).
+    @State private var sideInsets = EdgeInsets()
 
     /// Tall enough that the header's white words never reach the fade, however big the text.
     private var backdropHeight: CGFloat {
@@ -66,6 +69,7 @@ struct HomeView: View {
             .scrollIndicators(.hidden)
             // The season's colors run up under the status bar.
             .scrollClipDisabled()
+            .readingSideInsets(into: $sideInsets)
             .onScrollGeometryChange(for: Bool.self) { geometry in
                 geometry.contentOffset.y + geometry.contentInsets.top < backdropHeight - Self.backdropRise
             } action: { _, inView in
@@ -113,11 +117,15 @@ struct HomeView: View {
     private var headerBackdrop: some View {
         ZStack {
             season.theme.gradient
-            SeasonalBackdrop(theme: season.theme, skyTop: Self.backdropRise)
+            SeasonalBackdrop(theme: season.theme, skyTop: Self.backdropRise, cover: SkyCover(sideInsets, direction: layoutDirection))
         }
         .frame(height: backdropHeight)
         .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: Self.backdropFade),
                                      .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+        // On under a bar down the side of the display, as it runs up under the status bar: the page stays
+        // inside the safe area, and the sky would otherwise stop at a hard edge beside the bar.
+        .padding(.leading, -sideInsets.leading)
+        .padding(.trailing, -sideInsets.trailing)
         .offset(y: -Self.backdropRise)
     }
 

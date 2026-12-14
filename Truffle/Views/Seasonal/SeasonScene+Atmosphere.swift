@@ -186,7 +186,6 @@ extension SeasonScene {
     /// through the open sky, and away at the left.
     func bat(in context: inout GraphicsContext) {
         guard !still, let flight = SeasonEvents.bat.occurrence(at: time) else { return }
-        let moon = Self.moonCenter(in: size, skyTop: skyTop)
         let along = flight.progress
         let x = size.width + 24 - (size.width + 48) * along
         // It crosses the moon about a fifth of the way along, then climbs into the open sky above the words,

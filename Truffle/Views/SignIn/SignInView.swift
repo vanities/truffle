@@ -8,6 +8,9 @@ struct SignInView: View {
     @Environment(SeasonClock.self) private var season
     @Environment(\.webAuthenticationSession) private var webAuthentication
     @Environment(\.onTintColor) private var onTint
+    @Environment(\.layoutDirection) private var layoutDirection
+    /// What a bar down the side of the display takes from the page (an iPhone Duo keeps one there).
+    @State private var sideInsets = EdgeInsets()
     @State private var waiting = false
     @State private var problem: String?
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 44
@@ -15,7 +18,7 @@ struct SignInView: View {
     var body: some View {
         ZStack {
             season.theme.gradient.ignoresSafeArea()
-            SeasonalBackdrop(theme: season.theme, density: 1.3).ignoresSafeArea()
+            SeasonalBackdrop(theme: season.theme, density: 1.3, cover: SkyCover(sideInsets, direction: layoutDirection)).ignoresSafeArea()
             // The brighter end of a season's gradient (spring's pink, summer's yellow) sits under the
             // buttons and the fine print; the shade keeps white words readable on it.
             LinearGradient(stops: [.init(color: .clear, location: 0.4), .init(color: .black.opacity(0.55), location: 1)],
@@ -31,6 +34,7 @@ struct SignInView: View {
                 .scrollBounceBehavior(.basedOnSize)
             }
         }
+        .readingSideInsets(into: $sideInsets)
         // Always on the season's dark colors, so the glass and the tint take their dark forms.
         .environment(\.colorScheme, .dark)
     }

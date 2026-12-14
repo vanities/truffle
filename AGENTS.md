@@ -345,7 +345,9 @@ Two faults `scripts/road_test.py` found on 2026-11-26, both with a 7 minute dead
   an album or playlist is `headerCoverSize()`, measured by `measuresHeaderCover()` on the page (a fixed frame:
   `containerRelativeFrame` in a List row made the audit call the text under it clipped). Rows and the mini player keep their small covers.
 - iPhone Duo: the player is an `ArrangementView` split under `IPHONE_DUO_LAYOUTS` (27.1+ SDK), Home
-  goes two-column at regular width. See docs/iphone-duo.md.
+  goes two-column at regular width, and Home's seasonal sky runs behind the vertical bar while the moon
+  and whatever else is placed against the words keep to the open sky beside it (`SkyCover`). See
+  docs/iphone-duo.md.
 
 ## Accessibility
 
