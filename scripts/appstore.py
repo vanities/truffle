@@ -34,7 +34,7 @@ spec = importlib.util.spec_from_file_location("tf", ROOT / "testflight.py")
 tf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tf)  # type: ignore[union-attr]
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 # An approved version goes to the App Store by itself. "MANUAL" holds it for `release`.
 RELEASE_TYPE = "AFTER_APPROVAL"
 LOCALE = "en-US"
@@ -77,16 +77,9 @@ Likes, artists, albums, search, sorting, Recently Added and Recently Played, a q
 Needs a Plex account and a Plex Media Server with music. Free and open source. No ads, no tracking, no rating nags.
 Source code: github.com/vanities/truffle""",
     "keywords": "carplay,shuffle,random,flac,lossless,playlist,mixes,seasonal,halloween,christmas,server,nas",
-    "whatsNew": """FIXED
-• After a stretch with no signal, the music could stop at the end of a song and stay stopped. It now picks up by itself when the signal returns.
-• A connection that has just come back is no longer mistaken for a weak one.
-
-NEW
-• The next songs save to your phone on cellular too, not only on Wi-Fi, so a dead zone doesn't stop the music. Songs you skip still use data: Settings, CarPlay, Save Ahead on Cellular turns it off.
-• The player shows how much of the song is in hand: ON THIS PHONE, or how far it has buffered. Saved songs wear a small arrow in lists.
-• Tap the song's name in the player for its album, or "Playing from" for the playlist.
-• Mixes Truffle makes wear an AUTO badge and are made once, not redrawn on every tap. Tap one to play it and see its songs; Regenerate draws it again.
-• The Car Log writes down every silence on a drive.""",
+    "whatsNew": """ON IPHONE DUO
+• The season's sky on Home runs behind the bar at the side of the screen instead of stopping next to it, closed or open.
+• The moon keeps to the open sky beside that bar, clear of the camera and the clock, on Home and on the first screen.""",
     "copyright": "2026 AM2 LLC",
     "supportUrl": f"{SITE}/support",
     "marketingUrl": SITE,
@@ -140,15 +133,13 @@ Audio keeps playing in the background, on the lock screen and in CarPlay, which 
 # asked a new app for ("Guideline 2.1 - Information Needed - New App Submission", 1.1.0, 2026-10-31); they
 # stay because they are still true and a new reviewer may want them. That request's screen recording was
 # attached to 1.2.0 with `review-attachment`; an update that leaves sign-in alone doesn't need one.
-REVIEW_NOTES = """Truffle 1.5.0 is an update to 1.4.0, which is on the App Store. Sign-in, accounts, data and external services are unchanged.
+REVIEW_NOTES = """Truffle 1.5.1 is an update to 1.5.0, which is on the App Store. Sign-in, accounts, data and external services are unchanged.
 
-1. WHAT CHANGED IN 1.5.0
-- Player: tapping the song's name opens its album as a sheet; "Playing from" opens that playlist. In the sample library: play any album, open the player, tap the song's name.
-- Player: the line under the scrubber says how much of the song is loaded.
-- Home: mixes Truffle assembles automatically show an "AUTO" badge. Tapping one plays it and opens its song list, with a Regenerate button (top right). Try "Fall Mix" in the sample library.
-- Settings > CarPlay > Save Ahead on Cellular (on by default, a switch turns it off): the next songs download from the person's own Plex server over cellular as well as Wi-Fi, so playback survives gaps in coverage. Never in Low Data Mode or with Data Saver on.
-- Car Log (Settings > CarPlay) also records pauses in playback; nothing leaves the device.
-- Fixed: after a period with no connection, playback could stop at the end of a song and not resume.
+1. WHAT CHANGED IN 1.5.1
+A layout change for iPhone Duo only; nothing changes on other iPhones or on iPad.
+- Home: the seasonal backdrop (the colored sky behind the greeting at the top of Home) now extends behind the system bar at the side of the display instead of ending beside it. The page's content stays where it was.
+- Home and the first screen: in the fall, Halloween and Thanksgiving themes, the moon stays in the open sky beside that bar instead of sitting under the camera and the status items.
+To see it on an iPhone Duo: tap "Take it for a spin" and look at the top of Home, with the device closed or open. In December that is the holiday sky and its string of lights.
 
 2. PURPOSE AND AUDIENCE
 Truffle is for people who keep their own music collection on a Plex Media Server, Plex's free server software for a home computer or NAS. It plays their own songs from their own server on iPhone, iPad and CarPlay. The problem it solves: playing a big home music collection simply, especially while driving. The value: a CarPlay screen with a few big buttons, a Shuffle All that's truly random (every song once before any song twice), seasonal mixes made from the person's own library, likes, playlists they build themselves, and listening stats. Their music stays on their own server, at full quality.

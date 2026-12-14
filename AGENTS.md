@@ -405,7 +405,8 @@ prints each screen's accessibility tree.
   differences and third-party material; `REVIEW_NOTES` answers those in Apple's numbering. For an update,
   `REVIEW_NOTES` leads with what changed and where to see it in the sample library, and keeps those
   answers after it (1.3.0, submitted 2026-11-16, with no recording attached, approved and released by
-  2026-11-21; 1.4.0, build 18, submitted 2026-11-21 and live by 2026-11-23; main is 1.5.0).
+  2026-11-21; 1.4.0, build 18, submitted 2026-11-21 and live by 2026-11-23; 1.5.0, build 21, on the App
+  Store by 2026-12-14; main is 1.5.1).
 - Store screenshots come from the demo server. Launch a debug build with
   `-TruffleScene home|mixes|player|albums|icons` on a 6.9" iPhone (1320x2868) and a 13" iPad
   (2064x2752) simulator, save captures to `marketing/raw/{iphone,ipad}/`, then
