@@ -346,7 +346,9 @@ Two faults `scripts/road_test.py` found on 2026-11-26, both with a 7 minute dead
   `containerRelativeFrame` in a List row made the audit call the text under it clipped). Rows and the mini player keep their small covers.
 - iPhone Duo: the player is an `ArrangementView` split under `IPHONE_DUO_LAYOUTS` (27.1+ SDK), Home
   goes two-column at regular width, and Home's seasonal sky runs behind the vertical bar while the moon
-  and whatever else is placed against the words keep to the open sky beside it (`SkyCover`). See
+  and whatever else is placed against the words keep to the open sky beside it (`SkyCover`). The album
+  grids on Library and an artist's page run under the bar too (`runsUnderVerticalBar()`: three columns
+  closed, six open), with rows, headings and captions kept beside it; the Albums page does not. See
   docs/iphone-duo.md.
 
 ## Accessibility

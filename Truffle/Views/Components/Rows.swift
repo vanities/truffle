@@ -110,13 +110,16 @@ struct AlbumTile: View {
                 .aspectRatio(1, contentMode: .fit)
                 .frame(width: tileWidth, height: tileWidth)
                 .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
-            Text(album.title)
-                .font(.subheadline.weight(.semibold))
-                .lineLimit(1, atAccessibilitySizes: nil)
-            Text(album.artist)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1, atAccessibilitySizes: nil)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(album.title)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1, atAccessibilitySizes: nil)
+                Text(album.artist)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1, atAccessibilitySizes: nil)
+            }
+            .besideVerticalBar()
         }
         .frame(width: tileWidth, alignment: .leading)
         .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
@@ -124,9 +127,11 @@ struct AlbumTile: View {
     }
 }
 
-/// Album grids' columns: one tile across at the accessibility text sizes.
-func albumColumns(_ typeSize: DynamicTypeSize) -> [GridItem] {
-    [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 300 : 150), spacing: 16)]
+/// Album grids' columns: one tile across at the accessibility text sizes. In a grid that runs under an
+/// iPhone Duo's vertical bar (`runsUnderVerticalBar`) the tiles are a little narrower, which fits one more
+/// column: three on the closed Duo, six open.
+func albumColumns(_ typeSize: DynamicTypeSize, under bar: VerticalBar = VerticalBar()) -> [GridItem] {
+    [GridItem(.adaptive(minimum: bar.minimumCover(usual: typeSize.isAccessibilitySize ? 300 : 150)), spacing: 16)]
 }
 
 struct ArtistRow: View {

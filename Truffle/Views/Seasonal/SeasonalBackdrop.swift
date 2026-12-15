@@ -43,20 +43,6 @@ extension EnvironmentValues {
     @Entry var seasonalInView = true
 }
 
-extension View {
-    /// Keeps `insets` at this view's side safe-area insets: what a bar down the side of the display takes,
-    /// as on an iPhone Duo. Top and bottom are left at zero, because those change as bars and the keyboard
-    /// come and go and nothing here follows them.
-    func readingSideInsets(into insets: Binding<EdgeInsets>) -> some View {
-        onGeometryChange(for: EdgeInsets.self) { geometry in
-            EdgeInsets(top: 0, leading: geometry.safeAreaInsets.leading, bottom: 0, trailing: geometry.safeAreaInsets.trailing)
-        } action: { sides in
-            insets.wrappedValue = sides
-            Logger.ui.debug("[season] side insets leading \(sides.leading) trailing \(sides.trailing)")
-        }
-    }
-}
-
 /// The clock every seasonal animation runs on: 30 fps while someone can see it, stopped when nobody can
 /// (effects off, scrolled away or covered (`seasonalInView`), another tab or page on top, the app in the
 /// background). Reduce Motion gets one still frame instead.
