@@ -22,25 +22,32 @@ struct LibraryView: View {
                     }
                     .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22))
                     .padding(.horizontal, 16)
+                    .clearOfVerticalBar()
 
                     if !library.recentlyAdded.isEmpty {
                         Text("Recently Added")
                             .font(.title3.weight(.bold))
                             .padding(.horizontal, 20)
                             .accessibilityAddTraits(.isHeader)
-                        LazyVGrid(columns: albumColumns(typeSize), spacing: 20) {
-                            ForEach(library.recentlyAdded) { album in
-                                NavigationLink(value: Route.album(album)) {
-                                    AlbumTile(album: album)
+                            // A heading starts under the bar in a right-to-left layout.
+                            .clearOfVerticalBar()
+                        VerticalBarReader { bar in
+                            LazyVGrid(columns: albumColumns(typeSize, under: bar), spacing: 20) {
+                                ForEach(library.recentlyAdded) { album in
+                                    NavigationLink(value: Route.album(album)) {
+                                        AlbumTile(album: album)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
                             }
+                            .padding(.horizontal, 16)
                         }
-                        .padding(.horizontal, 16)
                     }
                 }
                 .padding(.vertical, 8)
             }
+            // Covers run under an iPhone Duo's vertical bar; the rows above them stay beside it.
+            .runsUnderVerticalBar()
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Library")
             .refreshable { await library.refresh() }

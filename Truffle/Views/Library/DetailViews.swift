@@ -126,27 +126,34 @@ struct ArtistView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                ArtworkView(thumb: artist.thumb, pixels: 600, circle: true, placeholderSymbol: "music.mic")
-                    .frame(width: 180, height: 180)
-                    .shadow(color: .black.opacity(0.2), radius: 16, y: 8)
-                Text(artist.title)
-                    .font(.largeTitle.weight(.bold))
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                PlayShuffleButtons(play: { playAll(shuffled: false) }, shuffle: { playAll(shuffled: true) })
-                    .padding(.horizontal, 20)
-                LazyVGrid(columns: albumColumns(typeSize), spacing: 20) {
-                    ForEach(albums) { album in
-                        NavigationLink(value: Route.album(album)) {
-                            AlbumTile(album: album)
-                        }
-                        .buttonStyle(.plain)
-                    }
+                Group {
+                    ArtworkView(thumb: artist.thumb, pixels: 600, circle: true, placeholderSymbol: "music.mic")
+                        .frame(width: 180, height: 180)
+                        .shadow(color: .black.opacity(0.2), radius: 16, y: 8)
+                    Text(artist.title)
+                        .font(.largeTitle.weight(.bold))
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
+                    PlayShuffleButtons(play: { playAll(shuffled: false) }, shuffle: { playAll(shuffled: true) })
+                        .padding(.horizontal, 20)
                 }
-                .padding(.horizontal, 16)
+                .clearOfVerticalBar()
+                VerticalBarReader { bar in
+                    LazyVGrid(columns: albumColumns(typeSize, under: bar), spacing: 20) {
+                        ForEach(albums) { album in
+                            NavigationLink(value: Route.album(album)) {
+                                AlbumTile(album: album)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
             }
             .padding(.vertical, 16)
         }
+        // Covers run under an iPhone Duo's vertical bar; the artist stays centered beside it.
+        .runsUnderVerticalBar()
         .navigationBarTitleDisplayMode(.inline)
         .overlay { if loading && albums.isEmpty { ProgressView() } }
         .task(id: artist.id) {
